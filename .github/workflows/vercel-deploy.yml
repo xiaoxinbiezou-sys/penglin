@@ -1,0 +1,27 @@
+# 在 GitHub 仓库 Settings → Secrets and variables → Actions 中配置：
+#   VERCEL_TOKEN      （Vercel → Account Settings → Tokens）
+#   VERCEL_ORG_ID     （项目 Settings → General → Project ID 上方）
+#   VERCEL_PROJECT_ID （同上）
+# 并先在 vercel.com 用 Import Git Repository 创建与本仓库关联的项目。
+
+name: Deploy to Vercel
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          vercel-args: ${{ github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') && '--prod' || '' }}

@@ -1,0 +1,186 @@
+﻿
+========================================
+>>> 姝ｅ湪杩炴帴 寮€鍙?Dev): rm-2zez9xe1x0256m89w9o.mysql.rds.aliyuncs.com:3306
+========================================
+[OK] 杩炴帴鎴愬姛
+
+[鏁版嵁搴撳垪琛╙ (1 涓?:
+  - penglin
+
+----- 鏁版嵁搴? penglin -----
+琛ㄦ暟閲? 11
+
+  琛ㄥ悕: category_type
+    寮曟搸: InnoDB, 娉ㄩ噴: 琛屼笟绫诲瀷瀛楀吀琛?    浼拌琛屾暟: 159
+    瀛楁(3):
+      - id int [PRI] NOT NULL auto_increment  // 涓婚敭
+      - name varchar(20) NOT NULL  // 琛屼笟绫诲瀷鍚嶇О
+      - pid int [MUL] NOT NULL  // 鐖剁骇id
+    绱㈠紩:
+      - idx_pid (pid)  BTREE
+      - PRIMARY (id) UNIQUE BTREE
+    绮剧‘琛屾暟: 159
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"name":"鍟嗕笟鍏徃","pid":0}
+      [2] {"id":2,"name":"鏀垮簻鏈烘瀯","pid":0}
+      [3] {"id":3,"name":"鍖荤枟鍗曚綅","pid":0}
+
+  琛ㄥ悕: company_contacts_info
+    寮曟搸: InnoDB, 娉ㄩ噴: 浼佷笟鑱旂郴浜轰俊鎭?    浼拌琛屾暟: 40958470
+    瀛楁(10):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - contacts varchar(50) NOT NULL  // 鑱旂郴浜?      - contact_info varchar(50) NOT NULL  // 鑱旂郴鏂瑰紡
+      - company_info_id int [MUL] NOT NULL  // 鎵€灞炲叕鍙镐俊鎭痠d
+      - info_sources tinyint NOT NULL  // 1 鎷涗腑鏍囦俊鎭?  2澶╃溂鏌?娉曚汉)
+      - phone_type tinyint(1) NOT NULL  // 鑱旂郴鐢佃瘽鏍囪瘑  1鎵嬫満锛?搴ф満锛?鎵嬫満閲嶅锛?搴ф満閲嶅锛?涓嶈鑼?      - content_id int NOT NULL  // 鏈€鏂版潵婧愬叕鍛奿d
+      - source_update datetime NOT NULL DEFAULT_GENERATED  // 鏉ユ簮鏈€鏂版洿鏂版椂闂?      - gmt_create datetime NOT NULL DEFAULT_GENERATED  // 褰曞叆鏃堕棿
+      - gmt_update datetime NOT NULL DEFAULT_GENERATED  // 鏇存柊鏃堕棿
+    绱㈠紩:
+      - PRIMARY (id) UNIQUE BTREE
+      - uix_contacts_info_company_id (company_info_id,contact_info,contacts) UNIQUE BTREE
+    绮剧‘琛屾暟: 41184797
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"contacts":"鏉滄櫒闃?,"contact_info":"13594135590","company_info_id":2,"info_sources":2,"phone_type":1,"content_id":0,"source_update":"2023-03-06T16:00:00.000Z","gmt_create":"2023-03-06T16:00:00.000Z","gmt_update":"2023-03-06T16:00:00.000Z"}
+      [2] {"id":2,"contacts":"浣曞悗鍏?,"contact_info":"18785888857","company_info_id":6,"info_sources":2,"phone_type":1,"content_id":0,"source_update":"2023-03-06T16:00:00.000Z","gmt_create":"2023-03-06T16:00:00.000Z","gmt_update":"2023-03-06T16:00:00.000Z"}
+      [3] {"id":3,"contacts":"鍚村惎闆?,"contact_info":"0757-28621986","company_info_id":7,"info_sources":2,"phone_type":2,"content_id":0,"source_update":"2023-03-06T16:00:00.000Z","gmt_create":"2023-03-06T16:00:00.000Z","gmt_update":"2023-03-06T16:00:00.000Z"}
+
+  琛ㄥ悕: company_detail_info
+    寮曟搸: InnoDB, 娉ㄩ噴: (鏃?
+    浼拌琛屾暟: 23625046
+    瀛楁(4):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - company_name varchar(100) [UNI]
+      - gmt_create datetime
+      - gmt_update datetime
+    绱㈠紩:
+      - PRIMARY (id) UNIQUE BTREE
+      - uk (company_name) UNIQUE BTREE
+    绮剧‘琛屾暟: 25611840
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"company_name":"涓佸叾榫?,"gmt_create":"2023-03-12T16:00:00.000Z","gmt_update":"2023-03-12T16:00:00.000Z"}
+      [2] {"id":2,"company_name":"閲嶅簡甯傚法鍜屽洯鏋楄璁″伐绋嬫湁闄愬叕鍙?,"gmt_create":"2023-03-12T16:00:00.000Z","gmt_update":"2023-03-12T16:00:00.000Z"}
+      [3] {"id":3,"company_name":"闈掔櫧姹熸槍鑽ｉ敠鐩涙満姊拌澶囩粡钀ラ儴","gmt_create":"2023-03-12T16:00:00.000Z","gmt_update":"2023-03-12T16:00:00.000Z"}
+
+  琛ㄥ悕: contact_source_info
+    寮曟搸: InnoDB, 娉ㄩ噴: 鑱旂郴浜烘潵婧愯〃
+    浼拌琛屾暟: 315787802
+    瀛楁(6):
+      - id int [PRI] NOT NULL auto_increment  // 鍞竴涓婚敭
+      - content_id int [MUL] NOT NULL  // 鍏憡id
+      - contact_id int [MUL] NOT NULL  // 鑱旂郴浜篿d
+      - content_type tinyint NOT NULL  // 鍏憡绫诲瀷 1:鎷涙爣  2锛氫腑鏍?      - publish_time int NOT NULL  // 鍙戝竷鏃堕棿  绉掓埑
+      - gmt_create datetime NOT NULL DEFAULT_GENERATED  // 鍒涘缓鏃堕棿
+    绱㈠紩:
+      - idx_contactId_type_publish_time (contact_id,content_type,publish_time)  BTREE
+      - idx_contentId_contactId (content_id,contact_id) UNIQUE BTREE
+      - PRIMARY (id) UNIQUE BTREE
+    绮剧‘琛屾暟: 316607905
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"content_id":337633255,"contact_id":322543097,"content_type":2,"publish_time":1679047269,"gmt_create":"2023-03-17T10:32:48.000Z"}
+      [2] {"id":2,"content_id":337633255,"contact_id":322543102,"content_type":2,"publish_time":1679047269,"gmt_create":"2023-03-17T10:32:48.000Z"}
+      [3] {"id":3,"content_id":337633321,"contact_id":322543096,"content_type":2,"publish_time":1679047273,"gmt_create":"2023-03-17T10:32:48.000Z"}
+
+  琛ㄥ悕: phpcms_area_new_20200821
+    寮曟搸: InnoDB, 娉ㄩ噴: (鏃?
+    浼拌琛屾暟: 3536
+    瀛楁(12):
+      - areaid smallint unsigned [PRI] NOT NULL auto_increment
+      - name varchar(30) NOT NULL
+      - style varchar(35) NOT NULL
+      - parentid smallint unsigned [MUL] NOT NULL
+      - arrparentid varchar(255) NOT NULL
+      - child tinyint unsigned NOT NULL
+      - arrchildid mediumtext NOT NULL
+      - template varchar(50) NOT NULL
+      - listorder smallint unsigned NOT NULL
+      - hits int unsigned NOT NULL
+      - status int  // 鍙樻洿绫诲瀷锛?鏂板锛?鏀瑰悕锛?灞傜骇鍙樺姩
+      - deleted int  // 鏄惁涓氬姟鍒犻櫎锛?涓氬姟鍒犻櫎
+    绱㈠紩:
+      - parentid (parentid,listorder)  BTREE
+      - PRIMARY (areaid) UNIQUE BTREE
+    绮剧‘琛屾暟: 3536
+    鏍蜂緥鏁版嵁:
+      [1] {"areaid":1,"name":"瀹夊窘","style":"","parentid":0,"arrparentid":"0","child":1,"arrchildid":"1,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,...","template":"area","listorder":1,"hits":0,"status":null,"deleted":null}
+      [2] {"areaid":2,"name":"鍖椾含","style":"","parentid":0,"arrparentid":"0","child":1,"arrchildid":"2,126,127,128,129,2702,3309,3310,3311,3312,3313,3314,3315,3316,3317,3318,3319,33...","template":"area","listorder":2,"hits":0,"status":null,"deleted":null}
+      [3] {"areaid":3,"name":"绂忓缓","style":"","parentid":0,"arrparentid":"0","child":1,"arrchildid":"3,130,131,132,133,134,135,136,137,138,139,140,141,142,143,144,145,146,147,148,14...","template":"area","listorder":3,"hits":0,"status":null,"deleted":null}
+
+  琛ㄥ悕: zb_company
+    寮曟搸: InnoDB, 娉ㄩ噴: 鍏徃鏁版嵁
+    浼拌琛屾暟: 13284607
+    瀛楁(6):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - company varchar(255) [UNI]
+      - first_nature int
+      - second_nature int
+      - gmt_create datetime
+      - gmt_update datetime
+    绱㈠紩:
+      - PRIMARY (id) UNIQUE BTREE
+      - uk_company_name (company) UNIQUE BTREE
+    绮剧‘琛屾暟: 13256518
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"company":"鏂版簮鍘垮鍕掑痉闀囦腑瀛?,"first_nature":5,"second_nature":249,"gmt_create":"2025-11-03T07:51:56.000Z","gmt_update":"2026-03-18T19:26:59.000Z"}
+      [2] {"id":2,"company":"浜笢鐗╂祦娣卞湷澶т欢鎯犲窞灏忕背鐩存徑鑷冲箍宸炲垎鎷ｄ腑蹇?,"first_nature":2,"second_nature":192,"gmt_create":"2025-11-03T07:51:57.000Z","gmt_update":"2025-11-03T23:40:00.000Z"}
+      [3] {"id":3,"company":"涓崕浜烘皯鍏卞拰鍥界孩鍏舵媺鐢嚭鍏ュ杈归槻妫€鏌ョ珯","first_nature":2,"second_nature":179,"gmt_create":"2025-11-03T07:51:57.000Z","gmt_update":"2026-03-11T20:21:11.000Z"}
+
+  琛ㄥ悕: zb_company_contact
+    寮曟搸: InnoDB, 娉ㄩ噴: 鑱旂郴鏂瑰紡
+    浼拌琛屾暟: 16530452
+    瀛楁(9):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - company_id int [MUL]  // zb_company_type.id
+      - phone varchar(20)
+      - contact varchar(20)
+      - source tinyint  // 0瀹樼綉1涔欐柟瀹?鍏朵粬3椤圭洰4鍘熸湁5涓爣6鎷涙爣7澶╃溂鏌?      - status tinyint  // 0.姝ｅ父 1.绌哄彿 2.榛戝悕鍗?      - project_count int
+      - gmt_create datetime
+      - gmt_update datetime
+    绱㈠紩:
+      - idx_company_id_phone (company_id,phone) UNIQUE BTREE
+      - PRIMARY (id) UNIQUE BTREE
+    绮剧‘琛屾暟: 16974080
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"company_id":23,"phone":"15599667136","contact":"椹繆鏉?,"source":0,"status":0,"project_count":1,"gmt_create":"2025-11-03T07:52:00.000Z","gmt_update":"2025-11-03T07:52:00.000Z"}
+      [2] {"id":2,"company_id":42,"phone":"19915285829","contact":"榄忕孩","source":0,"status":0,"project_count":1,"gmt_create":"2025-11-03T07:52:00.000Z","gmt_update":"2025-11-03T07:52:00.000Z"}
+      [3] {"id":3,"company_id":37,"phone":"13553972662","contact":"鏉庡伐","source":0,"status":0,"project_count":1,"gmt_create":"2025-11-03T07:52:00.000Z","gmt_update":"2025-11-03T07:52:00.000Z"}
+
+  琛ㄥ悕: zb_company_expand
+    寮曟搸: InnoDB, 娉ㄩ噴: 鍏徃(	澶╃溂鏌?鎵╁睍鏁版嵁
+    浼拌琛屾暟: 0
+    瀛楁(4):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - company_id int  // zb_company.id
+      - gmt_create datetime
+      - gmt_update datetime
+    绱㈠紩:
+      - PRIMARY (id) UNIQUE BTREE
+    绮剧‘琛屾暟: 0
+
+  琛ㄥ悕: zb_company_type
+    寮曟搸: InnoDB, 娉ㄩ噴: 鍏徃鎷涗腑鏍囩被鍨?    浼拌琛屾暟: 13972878
+    瀛楁(4):
+      - id int unsigned [PRI] NOT NULL auto_increment
+      - company_id int [MUL]  // zb_company.id
+      - company_type tinyint  // 0 澶╃溂鏌?1 鎷涙爣2 涓爣 3 浠ｇ悊 4鎷涗腑琛?5 鎷涗腑鏍?澶╃溂鏌?      - gmt_create datetime
+    绱㈠紩:
+      - idx_company_id_type (company_id,company_type) UNIQUE BTREE
+      - PRIMARY (id) UNIQUE BTREE
+    绮剧‘琛屾暟: 14353415
+    鏍蜂緥鏁版嵁:
+      [1] {"id":1,"company_id":1,"company_type":1,"gmt_create":"2025-11-03T07:51:57.000Z"}
+      [2] {"id":2,"company_id":2,"company_type":1,"gmt_create":"2025-11-03T07:51:57.000Z"}
+      [3] {"id":3,"company_id":3,"company_type":1,"gmt_create":"2025-11-03T07:51:57.000Z"}
+
+  琛ㄥ悕: zb_data_expand
+    寮曟搸: InnoDB, 娉ㄩ噴: 鎷涗腑鏍囧ぇ瀛楁
+    浼拌琛屾暟: 243997813
+    瀛楁(7):
+      - content_id bigint [PRI] NOT NULL
+      - title varchar(100)
+      - bidding_amount decimal(25,1)
+      - budget_amount decimal(25,1)
+      - url varchar(100)
+      - gmt_create datetime
+      - gmt_update datetime
+    绱㈠紩:
+      - PRIMARY (content_id) UNIQUE BTREE
